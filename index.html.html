@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chama da Fé</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #f0c040;
+      --gold2: #e8a020;
+      --fire1: #ff6a00;
+      --fire2: #ee0979;
+      --dark: #0a0a12;
+      --dark2: #10101e;
+      --card-bg: rgba(255,255,255,0.04);
+      --text: #f0ede8;
+      --muted: #b0a898;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,10,18,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(240,192,64,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--fire1));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; letter-spacing: 1px; text-transform: uppercase; transition: color .3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 26px; height: 2px; background: var(--gold); border-radius: 2px; display: block; transition: .3s; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 1.5rem 4rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 80%, rgba(255,106,0,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 95%, rgba(238,9,121,.12) 0%, transparent 60%),
+        linear-gradient(180deg, #0a0a12 0%, #0f0820 100%);
+    }
+    .flame-icon { font-size: 5rem; line-height: 1; filter: drop-shadow(0 0 24px rgba(255,120,0,.8)); animation: flicker 2.5s ease-in-out infinite alternate; }
+    @keyframes flicker {
+      0%   { transform: scaleY(1) rotate(-1deg);   filter: drop-shadow(0 0 20px rgba(255,100,0,.7)); }
+      50%  { transform: scaleY(1.06) rotate(1deg);  filter: drop-shadow(0 0 36px rgba(255,160,0,1)); }
+      100% { transform: scaleY(.97) rotate(-1deg);  filter: drop-shadow(0 0 24px rgba(255,80,0,.8)); }
+    }
+    #hero h1 {
+      font-family: 'Cinzel', serif; font-size: clamp(2.8rem, 8vw, 6rem); font-weight: 900;
+      line-height: 1.1; margin: 1rem 0 .5rem;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 60%, var(--fire1) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    #hero .tagline { font-size: clamp(1rem, 3vw, 1.35rem); color: var(--muted); max-width: 580px; line-height: 1.7; margin: 0 auto 2.5rem; }
+    .hero-verse {
+      font-family: 'Cinzel', serif; font-size: clamp(.88rem, 2.5vw, 1.05rem); color: var(--gold);
+      letter-spacing: 1px; border-top: 1px solid rgba(240,192,64,.3);
+      padding-top: 1.5rem; margin-top: 1rem; max-width: 520px;
+    }
+    .cta-btn {
+      display: inline-block; padding: .9rem 2.5rem;
+      background: linear-gradient(135deg, var(--fire1), var(--gold2));
+      color: #fff; font-weight: 700; text-decoration: none;
+      border-radius: 50px; font-size: 1rem; letter-spacing: 1px;
+      box-shadow: 0 6px 30px rgba(255,106,0,.45);
+      transition: transform .25s, box-shadow .25s; margin-bottom: .5rem;
+    }
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(255,106,0,.65); }
+
+    /* SECTIONS */
+    section { padding: 5rem 1.5rem; }
+    .section-label { font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.25; margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); line-height: 1.8; max-width: 600px; }
+    .center { text-align: center; }
+    .center .section-sub { margin: 0 auto; }
+    .divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--fire1), var(--gold)); border-radius: 2px; margin: 1.25rem 0 2rem; }
+    .center .divider { margin: 1.25rem auto 2rem; }
+
+    /* VERSE BAND */
+    #verse-band {
+      background: linear-gradient(135deg, #1a0e00, #0d0520);
+      border-top: 1px solid rgba(240,192,64,.12); border-bottom: 1px solid rgba(240,192,64,.12);
+      padding: 3.5rem 1.5rem; text-align: center;
+    }
+    #verse-band blockquote { font-family: 'Cinzel', serif; font-size: clamp(1.1rem, 3.5vw, 1.9rem); color: #fff; max-width: 800px; margin: 0 auto; line-height: 1.65; }
+    #verse-band cite { display: block; margin-top: 1rem; font-family: 'Lato', sans-serif; font-style: normal; font-size: .9rem; color: var(--gold); letter-spacing: 2px; }
+
+    /* CARDS */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .card {
+      background: var(--card-bg); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px; padding: 2rem 1.75rem;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top, rgba(255,140,0,.06), transparent 70%); pointer-events: none; }
+    .card:hover { transform: translateY(-6px); border-color: rgba(240,192,64,.3); box-shadow: 0 16px 40px rgba(255,106,0,.12); }
+    .card-icon { font-size: 2.4rem; margin-bottom: 1rem; line-height: 1; }
+    .card h3 { font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: .6rem; color: #fff; }
+    .card p { color: var(--muted); font-size: .93rem; line-height: 1.75; }
+
+    /* PILLARS BG */
+    #pilares { background: linear-gradient(180deg, var(--dark2), var(--dark)); }
+
+    /* DAILY VERSE */
+    #daily { background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,106,0,.1), transparent 60%), var(--dark2); }
+    .verse-card {
+      max-width: 780px; margin: 0 auto;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(240,192,64,.18);
+      border-radius: 24px; padding: 3rem 2.5rem; text-align: center;
+      box-shadow: 0 8px 40px rgba(255,106,0,.08);
+    }
+    .quote-mark { font-size: 5rem; line-height: .5; color: rgba(240,192,64,.15); font-family: serif; margin-bottom: 1rem; }
+    .verse-card p { font-family: 'Cinzel', serif; font-size: clamp(1rem, 2.8vw, 1.4rem); color: #fff; line-height: 1.7; }
+    .verse-card cite { display: block; margin-top: 1.5rem; color: var(--gold); letter-spacing: 2px; font-size: .85rem; }
+
+    /* PRAYER */
+    #prayer { text-align: center; }
+    .prayer-box { max-width: 700px; margin: 2rem auto 0; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 20px; padding: 2.5rem; }
+    .prayer-box .prayer-title { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 1.25rem; }
+    .prayer-box p { color: var(--muted); line-height: 2; font-size: 1.05rem; font-style: italic; }
+
+    /* TIMELINE */
+    #historia { background: var(--dark2); }
+    .timeline { max-width: 800px; margin: 2rem auto 0; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--fire1), var(--gold), transparent); }
+    .tl-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+    .tl-dot { min-width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--fire1), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 0 20px rgba(255,106,0,.4); z-index: 1; }
+    .tl-body h4 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: .4rem; }
+    .tl-body p { color: var(--muted); line-height: 1.75; font-size: .95rem; }
+
+    /* CTA */
+    #cta-section {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(238,9,121,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,106,0,.12) 0%, transparent 55%),
+        var(--dark);
+      padding: 6rem 1.5rem;
+    }
+    #cta-section h2 { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 5vw, 3.2rem); background: linear-gradient(135deg, #fff 30%, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+    #cta-section p { color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+
+    /* FOOTER */
+    footer { background: #070710; border-top: 1px solid rgba(240,192,64,.1); text-align: center; padding: 2.5rem 1.5rem; color: var(--muted); font-size: .85rem; }
+    footer .footer-logo { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 900; background: linear-gradient(135deg, var(--gold), var(--fire1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; margin-bottom: .75rem; }
+    footer .footer-verse { font-style: italic; color: rgba(240,192,64,.6); margin-bottom: 1.25rem; font-size: .8rem; }
+    footer .footer-nav a { color: var(--muted); text-decoration: none; margin: 0 .75rem; font-size: .82rem; }
+    footer .footer-nav a:hover { color: var(--gold); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 1rem; position: absolute; top: 65px; left: 0; right: 0; background: rgba(10,10,18,.97); padding: 1.5rem 2rem; border-bottom: 1px solid rgba(240,192,64,.12); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .verse-card { padding: 2rem 1.25rem; }
+      .timeline::before { left: 20px; }
+      .tl-dot { min-width: 40px; height: 40px; font-size: 1.1rem; }
+      section { padding: 4rem 1.25rem; }
+      .tl-item { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">🔥 Chama da Fé</span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#daily">Versículo</a></li>
+    <li><a href="#prayer">Oração</a></li>
+    <li><a href="#historia">Jornada</a></li>
+    <li><a href="#cta-section">Comunidade</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="hero">
+  <div class="flame-icon">🔥</div>
+  <h1>Chama da Fé</h1>
+  <p class="tagline">Uma chama que não se apaga. Uma fé que transforma vidas, renova corações e ilumina o caminho no escuro.</p>
+  <a href="#pilares" class="cta-btn">Descubra mais ✦</a>
+  <p class="hero-verse">
+    "Porque Deus não nos deu espírito de covardia,<br>mas de poder, de amor e de equilíbrio."<br>
+    <strong>— 2 Timóteo 1:7</strong>
+  </p>
+</section>
+
+<div id="verse-band">
+  <blockquote>
+    "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel."
+    <cite>Isaías 41:10</cite>
+  </blockquote>
+</div>
+
+<section id="pilares">
+  <div class="center reveal">
+    <p class="section-label">✦ Fundamentos</p>
+    <h2 class="section-title">Os Pilares da Nossa Fé</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Sustentados pela Palavra, guiados pelo Espírito, unidos em amor. Estes são os alicerces que nos mantêm firmes.</p>
+  </div>
+  <br><br>
+  <div class="cards-grid reveal">
+    <div class="card">
+      <div class="card-icon">✝️</div>
+      <h3>Graça Salvadora</h3>
+      <p>Somos salvos pela graça de Deus, não por obras. Cristo morreu e ressuscitou para nos dar vida eterna. Essa verdade é o coração de tudo que somos.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>A Palavra Viva</h3>
+      <p>A Bíblia é a revelação de Deus para a humanidade. Cada versículo é luz para os pés e lâmpada para o caminho de quem busca ao Senhor.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🕊️</div>
+      <h3>Espírito Santo</h3>
+      <p>O Consolador habita em nós, nos guia, nos conforta e nos dá poder para sermos testemunhas do amor de Deus em todo lugar.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🙏</div>
+      <h3>Oração Constante</h3>
+      <p>A oração é nossa respiração espiritual. É na comunhão com o Pai que encontramos paz, direção e a força para enfrentar cada dia.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">❤️</div>
+      <h3>Amor ao Próximo</h3>
+      <p>Amar a Deus e ao próximo é o maior mandamento. A fé verdadeira se expressa nos atos de amor, compaixão e serviço ao semelhante.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌟</div>
+      <h3>Esperança Eterna</h3>
+      <p>Nossa esperança não é desta terra. Aguardamos a glória eterna prometida, onde Deus enxugará toda lágrima dos nossos olhos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="daily">
+  <div class="center reveal">
+    <p class="section-label">✦ Palavra do Dia</p>
+    <h2 class="section-title">Versículo para o Seu Coração</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="verse-card reveal">
+    <div class="quote-mark">"</div>
+    <p>Bem-aventurado o homem que acha sabedoria, e o homem que adquire conhecimento; porque é melhor a sua mercadoria do que a mercadoria da prata, e maior o seu lucro do que o ouro mais fino.</p>
+    <cite>Provérbios 3:13-14</cite>
+  </div>
+</section>
+
+<section id="prayer">
+  <div class="reveal">
+    <p class="section-label center">✦ Momento de Oração</p>
+    <h2 class="section-title center">Ore Conosco</h2>
+    <div class="divider" style="margin:1.25rem auto 2rem;"></div>
+  </div>
+  <div class="prayer-box reveal">
+    <p class="prayer-title">🙏 Oração da Manhã</p>
+    <p>
+      Senhor, ao despertar neste novo dia, entrego minha vida em Tuas mãos.<br>
+      Que Tua graça me cubra, que Tua presença me guie<br>
+      e que Teu Espírito me fortaleça em cada passo.<br><br>
+      Que eu seja instrumento do Teu amor,<br>
+      refletindo a Tua luz no escuro ao meu redor.<br>
+      Em cada decisão, em cada palavra,<br>
+      que Teu nome seja glorificado.<br><br>
+      <em>Em nome de Jesus, Amém. 🔥</em>
+    </p>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="reveal">
+    <p class="section-label">✦ Jornada da Fé</p>
+    <h2 class="section-title">Marcos da História Sagrada</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Deus sempre esteve em movimento na história da humanidade. Cada era conta uma parte do grande plano de amor e redenção.</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot">✨</div>
+      <div class="tl-body">
+        <h4>A Criação</h4>
+        <p>No princípio, Deus criou os céus e a terra. Cada detalhe da criação revela Sua sabedoria e amor infinito por nós, Suas criaturas.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">📜</div>
+      <div class="tl-body">
+        <h4>A Aliança com Abraão</h4>
+        <p>Deus escolheu Abraão e fez uma aliança eterna. O pai da fé nos ensina a crer sem ver, confiando plenamente nas promessas divinas.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⚡</div>
+      <div class="tl-body">
+        <h4>A Lei e os Profetas</h4>
+        <p>Através de Moisés, Deus revelou Seus mandamentos. Os profetas anunciaram a vinda do Messias por séculos, alimentando a esperança do povo.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">⭐</div>
+      <div class="tl-body">
+        <h4>A Encarnação de Cristo</h4>
+        <p>O maior milagre da história: Deus se fez homem. Jesus nasceu, viveu entre nós, morreu e ressuscitou — pagando o preço pelo nosso pecado.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🔥</div>
+      <div class="tl-body">
+        <h4>Pentecostes</h4>
+        <p>O Espírito Santo desceu como línguas de fogo sobre os discípulos. A Igreja nasceu e a chama do Evangelho começou a se espalhar pelo mundo.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">👑</div>
+      <div class="tl-body">
+        <h4>A Volta do Rei</h4>
+        <p>Cristo voltará em glória e majestade. Toda joelho se dobrará, toda língua confessará: Jesus Cristo é Senhor, para a glória de Deus Pai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-section">
+  <div class="flame-icon" style="font-size:3.5rem;margin-bottom:1rem;">🔥</div>
+  <h2>Sua Chama Está Acesa?</h2>
+  <p>A fé cresce na comunidade. Junte-se a nós, ore, busque a Deus e deixe a Chama da Fé arder em seu coração.</p>
+  <a href="#pilares" class="cta-btn">Começar minha jornada 🙏</a>
+</section>
+
+<footer>
+  <span class="footer-logo">🔥 Chama da Fé</span>
+  <p class="footer-verse">"A chama que não se apaga ilumina o mundo."</p>
+  <div class="footer-nav">
+    <a href="#pilares">Pilares</a>
+    <a href="#daily">Versículo</a>
+    <a href="#prayer">Oração</a>
+    <a href="#historia">Jornada</a>
+  </div>
+  <br>
+  <p>© 2025 Chama da Fé — Todos os direitos reservados · Feito com ❤️ e fé</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
